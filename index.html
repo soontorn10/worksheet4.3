@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ใบงาน ประจำหน่วยการเรียนรู้ ที่ 3</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap');
+        
+        :root {
+            /* Milder Yellow Pastel Tones */
+            --primary-color: #FBC02D; /* Amber - Milder Yellow */
+            --secondary-color: #FFEB3B; /* Yellow - Softer Yellow */
+            --background-color: #FFF9C4; /* Light Yellow (Cream) */
+            --card-color: #FFFFFF;
+            --text-color: #333333;
+            --accent-color: #F9A825; /* Darker Amber - Accent Yellow */
+            --question-color: #4CAF50; /* Green for questions - new addition */
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 700px;
+            padding: 30px;
+            background-color: var(--card-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            line-height: 1.6;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--secondary-color);
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin: 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            gap: 20px;
+        }
+
+        .info span {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-width: 250px;
+        }
+
+        .info label {
+            font-size: 1.1em;
+            color: #777777;
+            margin-bottom: 5px;
+        }
+
+        .info input {
+            border: 1px solid var(--secondary-color);
+            border-bottom: 3px solid var(--primary-color);
+            background-color: var(--background-color);
+            border-radius: 10px;
+            padding: 12px;
+            outline: none;
+            font-family: inherit;
+            font-size: 1.1rem;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+
+        .info input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 8px rgba(251, 192, 45, 0.4);
+            background-color: #FFFDE7;
+        }
+
+        .instructions {
+            padding: 20px;
+            background-color: var(--secondary-color);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            color: var(--text-color); /* Adjusted for better contrast */
+        }
+
+        .instructions strong, .instructions p {
+            color: var(--text-color); /* Adjusted for better contrast */
+        }
+
+        .question-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #E0E0E0;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question-item h3 {
+            font-size: 1.2rem;
+            color: var(--question-color); /* New, darker color for questions */
+            margin-bottom: 10px;
+        }
+        
+        .answer-input-container textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1.1rem;
+            min-height: 80px;
+            transition: border-color 0.3s;
+        }
+
+        .answer-input-container textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .button-container button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .next-button {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .back-button {
+            background-color: #9E9E9E;
+            color: white;
+        }
+
+        .save-button {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .next-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button:hover {
+            background-color: #757575;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .save-button:hover {
+            background-color: #FBC02D;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .summary-container {
+            padding: 20px;
+            background-color: var(--background-color);
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .summary-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .summary-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .summary-info {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .printable-summary {
+            padding: 20px;
+            background-color: var(--card-color);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .printable-summary .summary-title, .printable-summary .summary-info, .printable-summary .score-display {
+            margin-bottom: 15px;
+        }
+
+        .printable-summary .summary-table {
+            margin-top: 15px;
+        }
+
+        .printable-summary .summary-table th, .printable-summary .summary-table td {
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+
+        .printable-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .printable-info span {
+            display: block;
+            text-align: center;
+        }
+
+        .summary-info-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .summary-info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .summary-info-item label {
+            font-weight: bold;
+            color: var(--text-color);
+            font-size: 1.1em;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+            text-align: left;
+            margin-top: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .summary-table th, .summary-table td {
+            padding: 12px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .summary-table th {
+            background-color: var(--secondary-color);
+            color: #333333;
+            font-weight: bold;
+        }
+
+        .summary-table tr:nth-child(even) {
+            background-color: #FFFDE7;
+        }
+
+        .summary-table tr:hover {
+            background-color: #FFF8E1;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 25px;
+            color: var(--primary-color);
+        }
+
+        .score-display span {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+        }
+
+        #image-output {
+            max-width: 100%;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .output-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .ready-for-capture {
+            width: 1000px !important;
+            padding: 50px !important;
+            box-shadow: none !important;
+        }
+
+        /* Watermark Styles */
+        .watermark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.1; /* Adjust opacity as needed */
+            color: #000; /* Darker color for visibility */
+            font-family: 'Sarabun', sans-serif;
+            font-size: 24px; /* Slightly larger for better visibility with fewer instances */
+            z-index: 999;
+            text-align: center; /* Center text within its div */
+        }
+        .watermark-text {
+            position: absolute; /* Absolute positioning for individual watermarks */
+            white-space: nowrap;
+            display: inline-block;
+            transform: rotate(-30deg); /* Rotate each watermark text */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="page-1">
+    <div class="header">
+        <h1>ใบงาน ประจำหน่วยการเรียนรู้ ที่ 3</h1>
+        <p>ข้อมูลนักเรียน</p>
+    </div>
+    <div class="info">
+        <span><label>ชื่อ-สกุล:</label> <input type="text" id="student-name" placeholder="(เช่น เด็กหญิงมานะ รักเรียน)"></span>
+        <span><label>ชั้น:</label> <input type="text" id="student-class" placeholder="(เช่น ม.1/1)"></span>
+        <span><label>เลขที่:</label> <input type="text" id="student-number" placeholder="(เช่น 12)"></span>
+    </div>
+    <div class="button-container">
+        <button class="next-button" onclick="goToPage(2)"><i class="fas fa-arrow-right"></i> ถัดไป</button>
+    </div>
+</div>
+
+<div class="container hidden" id="page-2">
+    <div class="header">
+        <h1>ใบงาน ประจำหน่วยการเรียนรู้ ที่ 3</h1>
+        <p>เรื่อง: การพูดและกาลเทศะ</p>
+    </div>
+    <div class="instructions">
+        <p><strong>คำชี้แจง:</strong> ให้นักเรียนตอบคำถามต่อไปนี้อย่างละเอียดและครบถ้วน</p>
+    </div>
+    
+    <div class="question-section">
+        <div class="question-item">
+            <h3>๑. กาลเทศะกับการพูดมีความสัมพันธ์กันอย่างไร</h3>
+            <div class="answer-input-container">
+                <textarea id="q1" rows="4" placeholder="ตอบคำถามข้อที่ 1"></textarea>
+            </div>
+        </div>
+        <div class="question-item">
+            <h3>๒. การเตรียมตัวก่อนพูดมีความจำเป็นหรือไม่ อย่างไร</h3>
+            <div class="answer-input-container">
+                <textarea id="q2" rows="4" placeholder="ตอบคำถามข้อที่ 2"></textarea>
+            </div>
+        </div>
+        <div class="question-item">
+            <h3>๓. การรู้จักพูดให้เหมาะกับกาลเทศะส่งผลดีในด้านใดบ้าง</h3>
+            <div class="answer-input-container">
+                <textarea id="q3" rows="4" placeholder="ตอบคำถามข้อที่ 3"></textarea>
+            </div>
+        </div>
+        <div class="question-item">
+            <h3>๔. การเข้าใจแนวทางของการพูดแต่ละประเภทก่อให้เกิดประโยชน์อย่างไร</h3>
+            <div class="answer-input-container">
+                <textarea id="q4" rows="4" placeholder="ตอบคำถามข้อที่ 4"></textarea>
+            </div>
+        </div>
+        <div class="question-item">
+            <h3>๕. เหตุใดการพูดในโอกาสต่าง ๆ จึงเป็นสิ่งที่ต้องมีการเรียนรู้และฝึกฝนก่อนนำไปใช้</h3>
+            <div class="answer-input-container">
+                <textarea id="q5" rows="4" placeholder="ตอบคำถามข้อที่ 5"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="button-container flex">
+        <button class="back-button" onclick="goToPage(1)"><i class="fas fa-arrow-left"></i> ย้อนกลับ</button>
+        <button class="next-button" onclick="goToPage(3)">เตรียมใบงานเพื่อส่งครู <i class="fas fa-check-circle"></i></button>
+    </div>
+</div>
+
+<div class="container hidden" id="page-3">
+    <div class="summary-container printable-summary" id="printable-summary-section">
+        
+<div id="watermark-container" class="watermark"></div>
+
+        <div class="header">
+            <h1>สรุปผลการทำใบงาน</h1>
+            <p>ใบงาน ประจำหน่วยการเรียนรู้ ที่ 3</p>
+        </div>
+        <div class="summary-info-wrapper">
+            <div class="summary-info-item"><label>ชื่อ-สกุล:</label> <span id="summary-name"></span></div>
+            <div class="summary-info-item"><label>ชั้น:</label> <span id="summary-class"></span></div>
+            <div class="summary-info-item"><label>เลขที่:</label> <span id="summary-number"></span></div>
+        </div>
+        <div class="score-display">
+            รอการตรวจจากคุณครู
+        </div>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>ข้อ</th>
+                    <th>คำถาม</th>
+                    <th>คำตอบของนักเรียน</th>
+                </tr>
+            </thead>
+            <tbody id="summary-table-body"></tbody>
+        </table>
+        <div style="text-align: center; margin-top: 15px; font-size: 0.9em; color: #777;">
+            ** บันทึกรูปภาพนี้เพื่อส่งให้คุณครู
+        </div>
+    </div>
+    <div class="button-container flex">
+        <button class="back-button" onclick="resetAndGoToPage(2)"><i class="fas fa-redo"></i> กลับไปทำใหม่</button>
+        <button class="save-button" onclick="saveAsImage()"><i class="fas fa-download"></i> บันทึกเป็นรูปภาพ</button>
+    </div>
+    <div id="image-output"></div>
+</div>
+
+<script>
+    function goToPage(pageNumber) {
+        const pages = ['page-1', 'page-2', 'page-3'];
+        pages.forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById(`page-${pageNumber}`).classList.remove('hidden');
+
+        if (pageNumber === 3) {
+            prepareWorksheet();
+            addWatermark(); // Add watermark when summary page is shown
+        }
+    }
+
+    function resetAndGoToPage(pageNumber) {
+        document.getElementById('student-name').value = '';
+        document.getElementById('student-class').value = '';
+        document.getElementById('student-number').value = '';
+
+        const answerInputs = document.querySelectorAll('textarea');
+        answerInputs.forEach(input => {
+            input.value = '';
+        });
+        document.getElementById('image-output').innerHTML = '';
+        document.getElementById('watermark-container').innerHTML = ''; // Clear watermark
+        goToPage(pageNumber);
+    }
+
+    function prepareWorksheet() {
+        const studentName = document.getElementById('student-name').value.trim();
+        const studentClass = document.getElementById('student-class').value.trim();
+        const studentNumber = document.getElementById('student-number').value.trim();
+
+        if (studentName === '' || studentClass === '' || studentNumber === '') {
+            alert('กรุณากรอก ชื่อ-สกุล ชั้น และเลขที่ ให้ครบถ้วน');
+            goToPage(1);
+            return;
+        }
+
+        let allQuestionsAnswered = true;
+        const textareas = document.querySelectorAll('.question-item textarea');
+        textareas.forEach(textarea => {
+            if (textarea.value.trim() === '') {
+                allQuestionsAnswered = false;
+            }
+        });
+
+        if (!allQuestionsAnswered) {
+            alert('กรุณาตอบคำถามให้ครบทุกข้อก่อนส่งใบงาน');
+            goToPage(2);
+            return;
+        }
+
+        const summaryTableBody = document.getElementById('summary-table-body');
+        summaryTableBody.innerHTML = '';
+
+        const questions = [
+            { id: 'q1', text: '๑. กาลเทศะกับการพูดมีความสัมพันธ์กันอย่างไร' },
+            { id: 'q2', text: '๒. การเตรียมตัวก่อนพูดมีความจำเป็นหรือไม่ อย่างไร' },
+            { id: 'q3', text: '๓. การรู้จักพูดให้เหมาะกับกาลเทศะส่งผลดีในด้านใดบ้าง' },
+            { id: 'q4', text: '๔. การเข้าใจแนวทางของการพูดแต่ละประเภทก่อให้เกิดประโยชน์อย่างไร' },
+            { id: 'q5', text: '๕. เหตุใดการพูดในโอกาสต่าง ๆ จึงเป็นสิ่งที่ต้องมีการเรียนรู้และฝึกฝนก่อนนำไปใช้' }
+        ];
+
+        questions.forEach((q, index) => {
+            const answerInput = document.getElementById(q.id);
+            const answer = answerInput.value.trim();
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${q.text.substring(3)}</td> 
+                <td>${answer || '-'}</td>
+            `;
+            summaryTableBody.appendChild(row);
+        });
+
+        document.getElementById('summary-name').innerText = studentName;
+        document.getElementById('summary-class').innerText = studentClass;
+        document.getElementById('summary-number').innerText = studentNumber;
+    }
+
+    function addWatermark() {
+        const studentName = document.getElementById('student-name').value.trim();
+        const studentClass = document.getElementById('student-class').value.trim();
+        const studentNumber = document.getElementById('student-number').value.trim();
+
+        const watermarkText = `${studentName} ชั้น ${studentClass} เลขที่ ${studentNumber}`;
+        const watermarkContainer = document.getElementById('watermark-container');
+        watermarkContainer.innerHTML = ''; // Clear previous watermarks
+
+        if (!watermarkText.trim()) return;
+
+        // Get dimensions of the element to be watermarked
+        const summaryElement = document.getElementById('printable-summary-section');
+        const containerWidth = summaryElement.offsetWidth;
+        const containerHeight = summaryElement.offsetHeight;
+
+        // Positions for the three watermarks (top, middle, bottom)
+        const positions = [
+            { top: '15%', left: '50%' },   // Top
+            { top: '50%', left: '50%' },   // Middle
+            { top: '85%', left: '50%' }    // Bottom
+        ];
+
+        positions.forEach(pos => {
+            const wm = document.createElement('div');
+            wm.classList.add('watermark-text');
+            wm.textContent = watermarkText;
+            wm.style.top = pos.top;
+            wm.style.left = pos.left;
+            wm.style.transform = `translate(-50%, -50%) rotate(-30deg)`; // Center and rotate
+            watermarkContainer.appendChild(wm);
+        });
+    }
+
+    function saveAsImage() {
+        const studentName = document.getElementById('student-name').value.trim();
+        const studentClass = document.getElementById('student-class').value.trim();
+        const studentNumber = document.getElementById('student-number').value.trim();
+
+        if (studentName === '' || studentClass === '' || studentNumber === '') {
+            alert('กรุณากรอกข้อมูลส่วนตัวให้ครบถ้วนก่อนบันทึกภาพ');
+            return;
+        }
+
+        prepareWorksheet(); 
+        
+        if (document.getElementById('page-3').classList.contains('hidden')) {
+            return;
+        }
+
+        const summaryElement = document.getElementById('printable-summary-section');
+        summaryElement.classList.add('ready-for-capture');
+
+        html2canvas(summaryElement, {
+            scale: 1.5,
+            logging: false,
+            useCORS: true,
+            backgroundColor: null 
+        }).then(canvas => {
+            summaryElement.classList.remove('ready-for-capture');
+
+            const link = document.createElement('a');
+            link.download = `ใบงาน-หน่วยที่3-${studentName}-${studentClass}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            alert('บันทึกรูปภาพเรียบร้อยแล้ว ✅\n\nสามารถนำรูปภาพที่บันทึกไปส่งใน Google Classroom ใบงาน ประจำหน่วยการเรียนรู้ ที่ 3 ได้เลย');
+
+        }).catch(error => {
+            console.error("Error capturing canvas:", error);
+            alert('เกิดข้อผิดพลาดในการบันทึกภาพ');
+            summaryElement.classList.remove('ready-for-capture');
+        }).finally(() => {
+            document.getElementById('watermark-container').innerHTML = ''; 
+        });
+    }
+</script>
+
+</body>
+</html>
